@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg: #050505;
+    --card-surface: #0f0f0f;
+    --border: rgba(255, 255, 255, 0.05);
+    
+    --accent-primary: #d946ef; 
+    --accent-secondary: #f59e0b; 
+    --accent-gradient: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+    
+    --text-high: #ffffff;
+    --text-mid: #a1a1aa;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-high);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.noise {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.container { width: 100%; max-width: 500px; padding: 80px 20px; }
+
+header { text-align: center; margin-bottom: 50px; }
+
+.premium-badge {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent-secondary);
+    border: 1px solid var(--accent-secondary);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif; 
+    font-style: italic;
+    font-size: 4rem;
+    margin: 0;
+}
+
+header p { color: var(--text-mid); font-weight: 300; letter-spacing: 1px; }
+
+.momentum-card, .controls-card, .task-item {
+    background: var(--card-surface);
+    border: var(--border);
+    border-radius: 24px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.momentum-card { padding: 30px; margin-bottom: 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+.stats span:first-child { font-size: 0.65rem; color: var(--text-mid); text-transform: uppercase; letter-spacing: 2px; }
+#progress-text { font-size: 2.5rem; font-weight: 800; color: var(--text-high); }
+
+.progress-bar { background: #1a1a1a; height: 6px; border-radius: 100px; margin-top: 20px; }
+#progress-fill {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 100px;
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.3);
+}
+
+.controls-card { padding: 20px; margin-bottom: 40px; }
+.input-row, .action-row { display: flex; gap: 10px; margin-bottom: 10px; }
+
+input, select {
+    background: #151515;
+    border: 1px solid #222;
+    color: white;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+input:focus { border-color: var(--accent-primary); }
+
+#priority-toggle {
+    background: #151515;
+    border: 1px solid #222;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 20px;
+}
+
+#priority-toggle.active { border-color: var(--accent-secondary); color: var(--accent-secondary); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+
+#add-btn {
+    flex: 1;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.task-item {
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.task-item:hover { transform: translateY(-4px); background: #121212; border-color: rgba(255,255,255,0.1); }
+
+.task-item.is-priority { border-right: 2px solid var(--accent-secondary); }
+
+.badge {
+    font-size: 0.6rem;
+    color: var(--accent-primary);
+    background: rgba(217, 70, 239, 0.1);
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-right: 15px;
+}
+
+.task-item span { flex: 1; font-weight: 500; font-size: 1.1rem; }
+
+input[type="checkbox"] {
+    width: 20px; height: 20px;
+    accent-color: var(--accent-primary);
+    margin-right: 5px;
+}
+
+.delete-btn { background: none; border: none; color: #333; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+.delete-btn:hover { color: #ff4d4d; }
